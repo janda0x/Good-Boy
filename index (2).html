@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOOD BOY: 8,888 Good Boy, Fully On-Chain</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap');
+
+  :root {
+    --cream: #faf5e8;
+    --cream-dim: #f0e8d4;
+    --ink: #2b2218;
+    --ink-soft: #6b5d4a;
+    --amber: #e8a23c;
+    --amber-deep: #c97e1f;
+    --brown: #5c4530;
+    --line: #ddd0b4;
+    --white: #fffdf8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  img, svg { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .display { font-family: 'Fredoka', sans-serif; }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    background: rgba(250, 245, 232, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-brand {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-brand .dot { color: var(--amber); }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 9px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  @media (max-width: 800px) {
+    .nav-links { display: none; }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 120px 32px 60px;
+    background:
+      radial-gradient(ellipse 800px 500px at 50% 0%, rgba(232,162,60,0.12), transparent),
+      var(--cream);
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-art { order: -1; }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--amber-deep);
+    background: rgba(232,162,60,0.12);
+    border: 1px solid rgba(232,162,60,0.3);
+    padding: 6px 12px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--amber);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: clamp(48px, 7vw, 84px);
+    line-height: 0.95;
+    letter-spacing: -1px;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .hero h1 .accent { color: var(--amber-deep); }
+
+  .hero p.lede {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 900px) { .hero p.lede { margin-left: auto; margin-right: auto; } }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 900px) { .hero-actions { justify-content: center; } }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 16px 32px;
+    border-radius: 100px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .btn-primary:hover { background: var(--brown); transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    padding: 15px 28px;
+    border-radius: 100px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-secondary:hover { background: var(--ink); color: var(--cream); }
+
+  .hero-stats {
+    display: flex;
+    gap: 28px;
+    margin-top: 40px;
+  }
+  @media (max-width: 900px) { .hero-stats { justify-content: center; } }
+  .stat .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--ink);
+  }
+  .stat .label {
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* hero art: dog grid */
+  .hero-art {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .hero-art .tile {
+    aspect-ratio: 1;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 3px solid var(--white);
+    box-shadow: 0 8px 24px rgba(92, 69, 48, 0.15);
+    transform: rotate(var(--r, 0deg));
+    transition: transform 0.3s;
+  }
+  .hero-art .tile:hover { transform: rotate(0deg) scale(1.04); z-index: 2; }
+  .hero-art .tile:nth-child(1) { --r: -3deg; margin-top: 24px; }
+  .hero-art .tile:nth-child(2) { --r: 2deg; }
+  .hero-art .tile:nth-child(3) { --r: -2deg; margin-top: 10px; }
+  .hero-art .tile:nth-child(4) { --r: 1deg; }
+  .hero-art .tile:nth-child(5) { --r: -1deg; margin-top: 30px; }
+  .hero-art .tile:nth-child(6) { --r: 3deg; }
+  .hero-art .tile svg { width: 100%; height: 100%; display: block; }
+
+  /* ===== SECTION SHARED ===== */
+  section { padding: 100px 32px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-head {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 56px;
+  }
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--amber-deep);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+  .section-head h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: clamp(32px, 4vw, 44px);
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .section-head p {
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ===== HOW IT WORKS (on-chain proof) ===== */
+  .onchain {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .onchain .section-head h2 { color: var(--white); }
+  .onchain .section-head p { color: #c4b8a3; }
+  .onchain .section-eyebrow { color: var(--amber); }
+
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,253,248,0.12);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  @media (max-width: 760px) { .proof-grid { grid-template-columns: 1fr; } }
+  .proof-card {
+    background: var(--ink);
+    padding: 36px 28px;
+  }
+  .proof-card .icon {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--amber);
+    margin-bottom: 16px;
+  }
+  .proof-card h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 19px;
+    margin-bottom: 10px;
+  }
+  .proof-card p {
+    color: #b3a78f;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ===== TRAITS ===== */
+  .trait-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 760px) { .trait-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .trait-cell {
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 18px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .trait-cell:hover { border-color: var(--amber); transform: translateY(-3px); }
+  .trait-cell .count {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--amber-deep);
+    line-height: 1;
+  }
+  .trait-cell .name {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 14.5px;
+    margin-top: 8px;
+    color: var(--ink);
+  }
+  .trait-cell .sub {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .combo-line {
+    text-align: center;
+    margin-top: 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .combo-line strong { color: var(--ink); }
+
+  /* ===== GALLERY ===== */
+  .gallery-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 760px) { .gallery-strip { grid-template-columns: repeat(3, 1fr); } }
+  .gallery-strip .tile {
+    aspect-ratio: 1;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid var(--line);
+    background: var(--white);
+  }
+  .gallery-strip .tile svg { width: 100%; height: 100%; display: block; }
+
+  /* ===== ONE OF ONES ===== */
+  .ones {
+    background: var(--cream-dim);
+  }
+  .ones-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 760px) { .ones-grid { grid-template-columns: repeat(2, 1fr); } }
+  .one-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 14px;
+    border: 1.5px solid var(--line);
+    text-align: center;
+  }
+  .one-card .frame {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    background: var(--cream);
+  }
+  .one-card .frame svg { width: 100%; height: 100%; display: block; }
+  .one-card .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--amber-deep);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .one-card .name {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .loading-pulse {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--cream-dim) 25%, var(--line) 50%, var(--cream-dim) 75%);
+    background-size: 200% 100%;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ===== MINT ===== */
+  .mint-section {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .mint-section::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(232,162,60,0.18), transparent 70%);
+  }
+  @media (max-width: 800px) {
+    .mint-section { grid-template-columns: 1fr; padding: 40px 24px; }
+  }
+
+  .mint-section h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    margin-bottom: 14px;
+  }
+  .mint-section p { color: #c4b8a3; font-size: 15px; line-height: 1.6; margin-bottom: 24px; }
+
+  .mint-rows { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+  .mint-row {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,253,248,0.12);
+  }
+  .mint-row span:first-child { color: #b3a78f; }
+  .mint-row span:last-child { color: var(--white); font-weight: 600; }
+
+  .mint-panel {
+    background: rgba(255,253,248,0.05);
+    border: 1px solid rgba(255,253,248,0.14);
+    border-radius: 20px;
+    padding: 32px;
+  }
+  .qty-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .qty-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,253,248,0.3);
+    background: transparent;
+    color: var(--cream);
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .qty-btn:hover { background: rgba(255,253,248,0.1); }
+  .qty-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 32px;
+    font-weight: 700;
+    min-width: 50px;
+    text-align: center;
+  }
+  .mint-progress {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,253,248,0.1);
+    border-radius: 100px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .mint-progress-fill {
+    height: 100%;
+    width: 22.5%;
+    background: linear-gradient(90deg, var(--amber), var(--amber-deep));
+    border-radius: 100px;
+  }
+  .mint-progress-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #b3a78f;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .btn-mint {
+    width: 100%;
+    background: var(--amber);
+    color: var(--ink);
+    border: none;
+    padding: 18px;
+    border-radius: 100px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .btn-mint:hover { background: #f4b659; transform: translateY(-2px); }
+  .mint-note {
+    text-align: center;
+    font-size: 12px;
+    color: #8a7d68;
+    margin-top: 14px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ===== FAQ ===== */
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .faq-item {
+    border-bottom: 1.5px solid var(--line);
+  }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 22px 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  .faq-q .plus {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    color: var(--amber-deep);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+    margin-left: 16px;
+  }
+  .faq-item.open .faq-q .plus { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+  .faq-item.open .faq-a { max-height: 200px; }
+  .faq-a p {
+    padding: 0 4px 22px;
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 56px 32px 32px;
+    border-top: 1px solid var(--line);
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-brand {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    font-size: 13px;
+  }
+  .footer-links a { color: var(--ink-soft); text-decoration: none; }
+  .footer-links a:hover { color: var(--ink); }
+  .footer-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-align: center;
+    margin-top: 32px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand"><span class="dot">●</span> GOOD BOY</div>
+  <div class="nav-links">
+    <a href="#traits">Traits</a>
+    <a href="#gallery">Gallery</a>
+  </div>
+  <a href="#mint" class="nav-cta">Mint now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">Fully on-chain · Ethereum</div>
+      <h1>8,888 Good<br>Boy, <span class="accent">zero</span><br>IPFS links.</h1>
+      <p class="lede">Every Good Boy is generated, rendered, and stored entirely on the Ethereum blockchain. No off-chain images, no metadata server, no link that can ever break.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('mint').scrollIntoView({behavior:'smooth'})">Mint</button>
+        <button class="btn-secondary" onclick="document.getElementById('traits').scrollIntoView({behavior:'smooth'})">See the traits</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num">8,888</div><div class="label">Supply</div></div>
+        <div class="stat"><div class="num">50</div><div class="label">1-of-1s</div></div>
+        <div class="stat"><div class="num">16</div><div class="label">Trait types</div></div>
+      </div>
+    </div>
+    <div class="hero-art" id="heroArt"></div>
+  </div>
+</section>
+
+<section class="onchain">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-eyebrow">No promises, just bytecode</div>
+      <h2>The art lives in the contract</h2>
+      <p>Most "on-chain" collections still point to a hosted image. GOOD BOY doesn't. The SVG is assembled by the smart contract itself, every time you call <span class="mono">tokenURI()</span>.</p>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="icon">001</div>
+        <h3>SVG, not JPEG</h3>
+        <p>Each Good Boy is built from raw coordinates inside Solidity and returned as a vector image, sharp at any size, forever.</p>
+      </div>
+      <div class="proof-card">
+        <div class="icon">010</div>
+        <h3>No metadata server</h3>
+        <p>tokenURI() returns a base64-encoded JSON object directly from the contract. There's no API to go down.</p>
+      </div>
+      <div class="proof-card">
+        <div class="icon">011</div>
+        <h3>Verifiable forever</h3>
+        <p>Read the source on Etherscan. The trait logic, the colors, the rendering. All public, all immutable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="traits">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-eyebrow">16 categories, infinite Good Boy</div>
+      <h2>What makes a Good Boy</h2>
+      <p>Every trait is rolled independently on mint. Some combinations are common. Some are not.</p>
+    </div>
+    <div class="trait-grid">
+      <div class="trait-cell"><div class="count">03</div><div class="name">Style</div><div class="sub">A · B · C palette</div></div>
+      <div class="trait-cell"><div class="count">06</div><div class="name">Breed</div><div class="sub">Ear & head shape</div></div>
+      <div class="trait-cell"><div class="count">10</div><div class="name">Accent Color</div><div class="sub">Eyes & glow</div></div>
+      <div class="trait-cell"><div class="count">05</div><div class="name">Eye Shape</div><div class="sub">Expression base</div></div>
+      <div class="trait-cell"><div class="count">04</div><div class="name">Snout</div><div class="sub">Muzzle type</div></div>
+      <div class="trait-cell"><div class="count">02</div><div class="name">Tongue</div><div class="sub">Out · None</div></div>
+      <div class="trait-cell"><div class="count">06</div><div class="name">Collar</div><div class="sub">Neckwear</div></div>
+      <div class="trait-cell"><div class="count">05</div><div class="name">Headwear</div><div class="sub">Hats & caps</div></div>
+      <div class="trait-cell"><div class="count">05</div><div class="name">Face Mark</div><div class="sub">Spots & patches</div></div>
+      <div class="trait-cell"><div class="count">05</div><div class="name">Expression</div><div class="sub">Mood</div></div>
+      <div class="trait-cell"><div class="count">15</div><div class="name">Body / Outfit</div><div class="sub">Jackets, capes</div></div>
+      <div class="trait-cell"><div class="count">07</div><div class="name">Background</div><div class="sub">Patterns & glow</div></div>
+      <div class="trait-cell"><div class="count">06</div><div class="name">Fur Detail</div><div class="sub">Texture overlay</div></div>
+      <div class="trait-cell"><div class="count">04</div><div class="name">Special FX</div><div class="sub">Steam, drool, sparkle</div></div>
+      <div class="trait-cell"><div class="count">05</div><div class="name">Tail</div><div class="sub">Wag, curl, droop</div></div>
+      <div class="trait-cell"><div class="count">50</div><div class="name">1-of-1s</div><div class="sub">Hand-crafted</div></div>
+    </div>
+    <div class="combo-line">Roughly <strong>12 billion</strong> possible combinations across <strong>8,888</strong> Good Boy.</div>
+  </div>
+</section>
+
+<section id="gallery" style="background: var(--cream-dim);">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-eyebrow">Straight from the contract</div>
+      <h2>A few good boy</h2>
+      <p>Rendered live. These are real outputs straight from the contract.</p>
+    </div>
+    <div class="gallery-strip" id="galleryStrip"></div>
+  </div>
+</section>
+
+<section id="mint">
+  <div class="mint-section">
+    <div class="mint-copy">
+      <h2>Mint a Good Boy</h2>
+      <p>Your first one is free. After that, each mint is a flat 0.000069 ETH. No allowlist, no Discord roles, just a wallet.</p>
+      <div class="mint-rows">
+        <div class="mint-row"><span>First mint</span><span>Free</span></div>
+        <div class="mint-row"><span>Each additional</span><span>0.000069 ETH</span></div>
+        <div class="mint-row"><span>Per-wallet limit</span><span>None</span></div>
+        <div class="mint-row"><span>Contract</span><span>0xfc94...4D2D49</span></div>
+      </div>
+    </div>
+    <div class="mint-panel">
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <div class="qty-display" id="qtyDisplay">1</div>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+      <div class="mint-progress"><div class="mint-progress-fill"></div></div>
+      <div class="mint-progress-label">2,000 / 8,888 minted</div>
+      <button class="btn-mint">Mint now, free</button>
+      <div class="mint-note">Connect a wallet to begin</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">GOOD BOY</div>
+    <div class="footer-links">
+      <a href="https://etherscan.io/token/0xfc94749c49b84f603beb9c14a0083312a54d2d49" target="_blank">Etherscan</a>
+      <a href="https://opensea.io/collection/good-boy-81129337" target="_blank">OpenSea</a>
+      <a href="https://x.com/GoodBoynft_" target="_blank">Twitter</a>
+    </div>
+  </div>
+  <div class="footer-meta">Good Boy 2026</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+<script>
+  // ===== Contract config (Ethereum mainnet) =====
+  const RPC_URL = 'https://ethereum-rpc.publicnode.com';
+  const CONTRACT_ADDRESS = '0xfc94749c49b84f603BeB9c14A0083312a54D2D49'; // GBMain mainnet
+  const CHAIN_ID = 1; // Ethereum mainnet
+  const ABI = [
+    'function previewURI(uint256 tokenId) view returns (string)',
+    'function totalSupply() view returns (uint256)',
+    'function mint(uint256 qty) payable',
+    'function mintPrice() view returns (uint256)',
+    'function mintActive() view returns (bool)'
+  ];
+
+  let readProvider, readContract;
+  try {
+    readProvider = new ethers.JsonRpcProvider(RPC_URL);
+    readContract = new ethers.Contract(CONTRACT_ADDRESS, ABI, readProvider);
+  } catch (e) {
+    console.warn('Read provider init failed', e);
+  }
+
+  function placeholderSVG(seed) {
+    const palettes = [
+      ['#1b2a2e','#cce8ee','#aaccd4'],
+      ['#241a08','#e8b84a','#d4a430'],
+      ['#1a140a','#d4b380','#c0a070'],
+      ['#16161e','#7a7a86','#666672'],
+      ['#0c1410','#8a9a8a','#7a8a7a'],
+      ['#160a04','#cc7744','#bb6633']
+    ];
+    const c = palettes[seed % palettes.length];
+    return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' shape-rendering='crispEdges'>
+      <rect width='32' height='32' fill='${c[0]}'/>
+      <rect x='6' y='8' width='20' height='17' fill='${c[1]}'/>
+      <rect x='10' y='14' width='4' height='3' fill='#1a1a1a'/>
+      <rect x='18' y='14' width='4' height='3' fill='#1a1a1a'/>
+    </svg>`;
+  }
+
+  async function fetchDog(tokenId) {
+    if (!readContract) return { name: 'Good Boy #' + tokenId, svg: placeholderSVG(tokenId) };
+    try {
+      const uri = await readContract.previewURI(tokenId);
+      const json = JSON.parse(atob(uri.split(',')[1]));
+      const svg = atob(json.image.split(',')[1]);
+      return { name: json.name, svg };
+    } catch (e) {
+      console.warn('fetch failed for token', tokenId, e);
+      return { name: 'Good Boy #' + tokenId, svg: placeholderSVG(tokenId) };
+    }
+  }
+
+  async function renderTiles(containerId, ids, tileClass) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = ids.map(() => `<div class="${tileClass}"><div class="loading-pulse"></div></div>`).join('');
+    const tiles = el.children;
+    const results = await Promise.all(ids.map(fetchDog));
+    results.forEach((r, i) => {
+      tiles[i].innerHTML = r.svg;
+    });
+    return results;
+  }
+
+  renderTiles('heroArt', [1, 50, 8, 23, 4, 17], 'tile');
+  renderTiles('galleryStrip', [0, 75, 150, 333, 678, 1234, 1890, 2500, 3100, 4567, 5800, 7200], 'tile');
+
+  // Mint qty control
+  let qty = 1;
+  function changeQty(delta) {
+    qty = Math.max(1, Math.min(20, qty + delta));
+    document.getElementById('qtyDisplay').textContent = qty;
+  }
+
+  async function loadSupply() {
+    if (!readContract) return;
+    try {
+      const supply = await readContract.totalSupply();
+      const max = 8888;
+      const pct = (Number(supply) / max * 100).toFixed(1);
+      document.querySelector('.mint-progress-fill').style.width = pct + '%';
+      document.querySelector('.mint-progress-label').textContent = Number(supply).toLocaleString() + ' / ' + max.toLocaleString() + ' minted';
+    } catch (e) {
+      console.warn('supply fetch failed', e);
+    }
+  }
+  loadSupply();
+
+  // ===== Wallet connect + mint =====
+  let walletProvider, walletSigner, walletAddress, writeContract;
+  const mintBtn = document.querySelector('.btn-mint');
+  const mintNote = document.querySelector('.mint-note');
+  const navCta = document.querySelector('.nav-cta');
+
+  function shortAddr(addr) {
+    return addr.slice(0, 6) + '...' + addr.slice(-4);
+  }
+
+  async function connectWallet() {
+    if (typeof window.ethereum === 'undefined') {
+      mintNote.textContent = 'No wallet found. Install MetaMask or a similar extension.';
+      return false;
+    }
+    try {
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+      walletAddress = accounts[0];
+      walletProvider = new ethers.BrowserProvider(window.ethereum);
+      walletSigner = await walletProvider.getSigner();
+      writeContract = new ethers.Contract(CONTRACT_ADDRESS, ABI, walletSigner);
+
+      const network = await walletProvider.getNetwork();
+      if (Number(network.chainId) !== CHAIN_ID) {
+        mintNote.textContent = 'Wrong network. Please switch to Ethereum mainnet.';
+        try {
+          await window.ethereum.request({
+            method: 'wallet_switchEthereumChain',
+            params: [{ chainId: '0x' + CHAIN_ID.toString(16) }]
+          });
+        } catch (switchErr) {
+          return false;
+        }
+      }
+
+      mintNote.textContent = 'Connected: ' + shortAddr(walletAddress);
+      mintBtn.textContent = 'Mint now';
+      navCta.textContent = shortAddr(walletAddress);
+      return true;
+    } catch (e) {
+      console.warn('Wallet connect failed', e);
+      mintNote.textContent = 'Connection cancelled or failed.';
+      return false;
+    }
+  }
+
+  async function handleMint() {
+    if (!walletAddress) {
+      const connected = await connectWallet();
+      if (!connected) return;
+    }
+
+    mintBtn.disabled = true;
+    mintBtn.textContent = 'Confirm in wallet...';
+
+    try {
+      const price = await readContract.mintPrice();
+      const value = price * BigInt(qty); // overpay-safe; contract refunds the free-mint difference
+      const tx = await writeContract.mint(qty, { value });
+      mintBtn.textContent = 'Minting...';
+      mintNote.textContent = 'Transaction sent: ' + shortAddr(tx.hash);
+      await tx.wait();
+      mintBtn.textContent = 'Mint now';
+      mintNote.textContent = 'Minted! Check your wallet.';
+      loadSupply();
+    } catch (e) {
+      console.warn('Mint failed', e);
+      mintBtn.textContent = 'Mint now';
+      const msg = e.shortMessage || e.message || 'Transaction failed.';
+      mintNote.textContent = msg.length > 80 ? 'Transaction failed.' : msg;
+    } finally {
+      mintBtn.disabled = false;
+    }
+  }
+
+  mintBtn.addEventListener('click', handleMint);
+  navCta.addEventListener('click', (e) => {
+    if (!walletAddress) {
+      e.preventDefault();
+      connectWallet();
+    }
+  });
+
+  if (typeof window.ethereum !== 'undefined') {
+    window.ethereum.on('accountsChanged', (accounts) => {
+      if (accounts.length === 0) {
+        walletAddress = null;
+        mintNote.textContent = 'Connect a wallet to begin';
+        mintBtn.textContent = 'Mint now, free';
+        navCta.textContent = 'Mint now';
+      } else {
+        connectWallet();
+      }
+    });
+    window.ethereum.on('chainChanged', () => window.location.reload());
+  }
+</script>
+
+</body>
+</html>
