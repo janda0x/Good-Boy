@@ -758,7 +758,8 @@
     'function totalSupply() view returns (uint256)',
     'function mint(uint256 qty) payable',
     'function mintPrice() view returns (uint256)',
-    'function mintActive() view returns (bool)'
+    'function mintActive() view returns (bool)',
+    'function hasClaimedFree(address) view returns (bool)'
   ];
 
   let readProvider, readContract;
@@ -892,7 +893,9 @@
 
     try {
       const price = await readContract.mintPrice();
-      const value = price * BigInt(qty); // overpay-safe; contract refunds the free-mint difference
+      const alreadyClaimedFree = await readContract.hasClaimedFree(walletAddress);
+      const paidQty = alreadyClaimedFree ? qty : Math.max(0, qty - 1);
+      const value = price * BigInt(paidQty);
       const tx = await writeContract.mint(qty, { value });
       mintBtn.textContent = 'Minting...';
       mintNote.textContent = 'Transaction sent: ' + shortAddr(tx.hash);
